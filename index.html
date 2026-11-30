@@ -31,10 +31,19 @@
 </head>
 <body>
   <iframe
+    id="app-frame"
     src="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/?embed=true&embed_options=light_theme"
     title="Inteligência Previdenciária & Auditoria"
     allow="clipboard-write; fullscreen"
     loading="eager">
   </iframe>
+  <script>
+    const query = window.location.search;
+    if (query) {
+      const cleanQuery = query.replace(/^\?/, '&');
+      document.getElementById('app-frame').src =
+        'https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/?embed=true&embed_options=light_theme' + cleanQuery;
+    }
+  </script>
 </body>
 </html>
