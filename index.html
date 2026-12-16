@@ -38,15 +38,15 @@
     }
     #app-frame {
       width: 100%;
-      height: 460px;
-      min-height: 420px;
+      height: 1100px;
+      min-height: 700px;
       border: none;
       display: block;
     }
     @media (max-width: 768px) {
       #app-frame {
-        height: 680px;
-        min-height: 640px;
+        height: 1200px;
+        min-height: 750px;
       }
     }
   </style>
@@ -71,8 +71,11 @@
 
     window.addEventListener('message', function(event) {
       if (event.data && event.data.type === 'STREAMLIT_HEIGHT' && typeof event.data.height === 'number') {
-        const alturaMinima = window.innerWidth <= 768 ? 640 : 420;
-        frame.style.height = Math.max(event.data.height + 4, alturaMinima) + 'px';
+        const alturaMinima = window.innerWidth <= 768 ? 750 : 700;
+        const novaAltura = Math.max(event.data.height + 16, alturaMinima);
+        if (Math.abs(frame.offsetHeight - novaAltura) > 10) {
+          frame.style.height = novaAltura + 'px';
+        }
       }
     });
   </script>
