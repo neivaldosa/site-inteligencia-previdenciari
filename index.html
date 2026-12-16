@@ -46,13 +46,13 @@
       max-width: 1180px;
       width: 100%;
       margin: 0 auto;
-      padding: 4px 16px 36px 16px;
+      padding: 6px 16px 36px 16px;
     }
     .seo-card {
       width: 100%;
       margin: 0 auto;
-      padding: 18px 20px;
-      background: #FCFBF7;
+      padding: 20px 22px;
+      background: #FFFFFF;
       border: 1px solid #E2E8F0;
       border-radius: 10px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -63,26 +63,29 @@
     .seo-section-title {
       font-size: 15px;
       font-weight: 700;
-      color: #334155;
+      color: #0F293A;
       margin: 18px 0 8px 0;
       padding-bottom: 4px;
       border-bottom: 1px solid #E2E8F0;
     }
+    .seo-section-title:first-child {
+      margin-top: 0;
+    }
     .seo-accordion {
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-left: 3px solid #94A3B8;
+      background: #FCFBF7;
+      border: 1px solid #E8DEC0;
+      border-left: 3.5px solid #C59B27;
       border-radius: 8px;
       padding: 9px 13px;
       margin-bottom: 7px;
     }
     .seo-accordion[open] {
       background: #FFFDF5;
-      border-color: #E5D39B;
-      border-left-color: #C59B27;
+      border-color: #D9BE6C;
+      border-left-color: #0F293A;
     }
     .seo-accordion summary {
-      font-weight: 600;
+      font-weight: 700;
       font-size: 13.5px;
       cursor: pointer;
       color: #0F293A;
@@ -126,54 +129,12 @@
     });
   </script>
 
-  <!-- BLOCO COMPLEMENTAR DE CONSULTA E REFERÊNCIA -->
+  <!-- PERGUNTAS E RESPOSTAS (CNIS, REGRAS E DÚVIDAS FREQUENTES) -->
   <div class="seo-wrapper">
-    <section class="seo-card" aria-label="Guia de Referência de Auditoria CNIS e Planejamento Previdenciário">
+    <section class="seo-card" aria-label="Perguntas e Respostas sobre CNIS, Aposentadoria e INSS">
 
-      <header style="margin-bottom: 14px;">
-        <span style="display: inline-block; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; text-transform: uppercase;">
-          Guia de Consulta · CNIS e INSS
-        </span>
-        <h1 style="font-size: 18px; font-weight: 700; color: #0F293A; margin: 6px 0 4px 0;">
-          Referência Rápida: Indicadores do CNIS, Regras de Aposentadoria e Dúvidas Frequentes
-        </h1>
-        <p style="font-size: 13px; color: #475569; margin: 0;">
-          Consulta complementar sobre siglas e indicadores do <strong>CNIS (Cadastro Nacional de Informações Sociais)</strong>, modalidades previdenciárias e dúvidas comuns antes ou depois da leitura do seu extrato acima.
-        </p>
-      </header>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 14px 0;">
-        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #0F293A; border-radius: 8px; padding: 12px;">
-          <h2 style="font-size: 14px; font-weight: 700; color: #0F293A; margin: 0 0 4px 0;">
-            1. Pendências e Indicadores no Extrato
-          </h2>
-          <p style="font-size: 12.5px; color: #475569; margin: 0;">
-            Referência sobre alertas como <strong>PREC-MENOR-MIN</strong>, <strong>PEXT</strong>, <strong>IEAN</strong>, <strong>IREM-INDPEND</strong> e vínculos sem data de encerramento.
-          </p>
-        </article>
-
-        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #C59B27; border-radius: 8px; padding: 12px;">
-          <h2 style="font-size: 14px; font-weight: 700; color: #0F293A; margin: 0 0 4px 0;">
-            2. Regras PCD / TEA (LC 142/2013) e Transição
-          </h2>
-          <p style="font-size: 12.5px; color: #475569; margin: 0;">
-            Critérios gerais de tempo de contribuição, deficiência/TEA pela <strong>LC 142/2013</strong>, conversão de tempo especial até 13/11/2019 e regras de transição.
-          </p>
-        </article>
-
-        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #64748B; border-radius: 8px; padding: 12px;">
-          <h2 style="font-size: 14px; font-weight: 700; color: #0F293A; margin: 0 0 4px 0;">
-            3. Memória de Cálculo e Exportação
-          </h2>
-          <p style="font-size: 12.5px; color: #475569; margin: 0;">
-            Como funciona a leitura do CNIS, o cálculo de RMI desde 07/1994 e a exportação dos relatórios no aplicativo principal acima.
-          </p>
-        </article>
-      </div>
-
-      <!-- DICIONÁRIO DE INDICADORES DO CNIS -->
       <h2 class="seo-section-title">
-        Dicionário de Indicadores e Siglas do CNIS (Meu INSS)
+        Indicadores e Siglas do CNIS (Perguntas e Respostas)
       </h2>
 
       <details class="seo-accordion">
@@ -206,13 +167,12 @@
         </ul>
       </details>
 
-      <!-- GUIA DE REGRAS DE APOSENTADORIA -->
       <h2 class="seo-section-title">
-        Regras de Aposentadoria Simuladas na Auditoria do CNIS
+        Regras de Aposentadoria e Cálculo (Perguntas e Respostas)
       </h2>
 
       <details class="seo-accordion">
-        <summary>Aposentadoria da Pessoa com Deficiência ou TEA (Lei Complementar 142/2013)</summary>
+        <summary>Como funciona a aposentadoria da Pessoa com Deficiência ou TEA (LC 142/2013)?</summary>
         <p>
           Segurados com deficiência física, sensorial, intelectual ou <strong>Transtorno do Espectro Autista (TEA)</strong> possuem regras próprias pela <strong>LC 142/2013</strong>, sem exigência de idade mínima na modalidade por tempo de contribuição e com cálculo mais vantajoso (<strong>100% da média dos 80% maiores salários</strong> desde julho de 1994, sem aplicação do redutor de 60% + 2% da Reforma):
         </p>
@@ -225,9 +185,9 @@
       </details>
 
       <details class="seo-accordion">
-        <summary>Regras de Transição da Reforma da Previdência (Pontos, Idade Progressiva e Pedágios)</summary>
+        <summary>Como funcionam as regras de transição e o cálculo de RMI desde julho de 1994?</summary>
         <p>
-          Para quem já contribuía antes de 13/11/2019, a auditoria projeta automaticamente a data mais próxima de elegibilidade nas regras vigentes:
+          Para quem já contribuía antes de 13/11/2019, a auditoria projeta a elegibilidade nas regras vigentes e apura a média salarial atualizada monetariamente desde 07/1994 com aplicação do teto vigente e exportação em PDF e Excel:
         </p>
         <ul>
           <li><strong>Regra de Pontos:</strong> Soma da idade com o tempo líquido de contribuição (mínimo de 35 anos de contribuição para homens e 30 anos para mulheres).</li>
@@ -237,9 +197,8 @@
         </ul>
       </details>
 
-      <!-- PERGUNTAS FREQUENTES -->
       <h2 class="seo-section-title">
-        Perguntas Frequentes sobre Auditoria e Correção do CNIS
+        Dúvidas Frequentes sobre o Extrato e Privacidade
       </h2>
 
       <details class="seo-accordion">
