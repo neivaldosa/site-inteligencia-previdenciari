@@ -30,7 +30,13 @@
   </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto; background-color: #F8FAFC; }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: #F8FAFC;
+    }
     #app-frame {
       width: 100%;
       height: 620px;
@@ -40,66 +46,10 @@
       transition: height 0.2s ease;
     }
     @media (max-width: 768px) {
-      #app-frame { height: 960px; min-height: 900px; }
-    }
-    .seo-wrapper {
-      max-width: 1180px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 6px 16px 36px 16px;
-    }
-    .seo-card {
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 22px;
-      background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: #0F293A;
-      line-height: 1.55;
-      box-shadow: 0 2px 8px rgba(15, 41, 58, 0.04);
-    }
-    .seo-section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #0F293A;
-      margin: 18px 0 8px 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #E2E8F0;
-    }
-    .seo-section-title:first-child {
-      margin-top: 0;
-    }
-    .seo-accordion {
-      background: #FCFBF7;
-      border: 1px solid #E8DEC0;
-      border-left: 3.5px solid #C59B27;
-      border-radius: 8px;
-      padding: 9px 13px;
-      margin-bottom: 7px;
-    }
-    .seo-accordion[open] {
-      background: #FFFDF5;
-      border-color: #D9BE6C;
-      border-left-color: #0F293A;
-    }
-    .seo-accordion summary {
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      color: #0F293A;
-    }
-    .seo-accordion p, .seo-accordion ul {
-      font-size: 13px;
-      color: #475569;
-      margin: 7px 0 0 0;
-    }
-    .seo-accordion ul {
-      padding-left: 18px;
-    }
-    .seo-accordion li {
-      margin-bottom: 4px;
+      #app-frame {
+        height: 960px;
+        min-height: 900px;
+      }
     }
   </style>
 </head>
@@ -128,123 +78,6 @@
       }
     });
   </script>
-
-  <!-- PERGUNTAS E RESPOSTAS (CNIS, REGRAS E DÚVIDAS FREQUENTES) -->
-  <div class="seo-wrapper">
-    <section class="seo-card" aria-label="Perguntas e Respostas sobre CNIS, Aposentadoria e INSS">
-
-      <h2 class="seo-section-title">
-        Indicadores e Siglas do CNIS (Perguntas e Respostas)
-      </h2>
-
-      <details class="seo-accordion">
-        <summary>O que significa PREC-MENOR-MIN no extrato CNIS?</summary>
-        <p>
-          O indicador <strong>PREC-MENOR-MIN</strong> aponta que a contribuição recolhida naquele mês ficou abaixo do salário mínimo nacional vigente (muito comum em contratos intermitentes, trabalho parcial, MEI ou demissões no início do mês). Desde a Reforma da Previdência (EC 103/2019), competências abaixo do mínimo <strong>não contam como tempo de contribuição nem carência</strong>, a menos que o segurado faça o agrupamento de competências, utilize excedente de outro mês do mesmo ano ou pague o DARF de complementação.
-        </p>
-      </details>
-
-      <details class="seo-accordion">
-        <summary>O que significa PEXT (Pendência de Vínculo Extemporâneo) no CNIS?</summary>
-        <p>
-          O código <strong>PEXT</strong> indica que o vínculo empregatício ou a data de início/término foi incluído ou alterado fora do prazo legal pelo empregador (por exemplo, via GFIP ou eSocial retroativo). O INSS bloqueia automaticamente o cômputo desse período até que o segurado apresente provas contemporâneas como Carteira de Trabalho (CTPS), ficha de registro, contracheques ou extrato analítico do FGTS.
-        </p>
-      </details>
-
-      <details class="seo-accordion">
-        <summary>O que significa IEAN no CNIS e como ele aumenta o tempo de aposentadoria?</summary>
-        <p>
-          A sigla <strong>IEAN</strong> significa <em>Indicador de Exposição a Agentes Nocivos</em>. Quando aparece no CNIS, sinaliza que a empresa informou exposição a agentes insalubres, químicos, físicos ou biológicos (códigos GFIP 01 a 04). Para períodos trabalhados até <strong>13/11/2019</strong>, esse tempo especial pode ser convertido em tempo comum com acréscimo de <strong>40% para homens (fator 1.4)</strong> e <strong>20% para mulheres (fator 1.2)</strong>, mediante apresentação do PPP (Perfil Profissiográfico Previdenciário).
-        </p>
-      </details>
-
-      <details class="seo-accordion">
-        <summary>O que significam IREM-INDPEND, PREM-FAP e vínculo sem data fim no CNIS?</summary>
-        <ul>
-          <li><strong>IREM-INDPEND:</strong> Indica remuneração com indicador de pendência — o salário aparece no extrato, mas pode ser ignorado no cálculo da média se não for comprovado.</li>
-          <li><strong>PREM-FAP:</strong> Remuneração informada acima do teto previdenciário ou com divergência de recolhimento patronal, exigindo conferência no cálculo da RMI.</li>
-          <li><strong>Vínculo sem data de encerramento (Data Fim em branco):</strong> Quando o empregador não enviou a baixa no eSocial/CAGED, o sistema do INSS pode travar a análise do tempo total até que a baixa seja comprovada com CTPS ou TRCT.</li>
-        </ul>
-      </details>
-
-      <h2 class="seo-section-title">
-        Regras de Aposentadoria e Cálculo (Perguntas e Respostas)
-      </h2>
-
-      <details class="seo-accordion">
-        <summary>Como funciona a aposentadoria da Pessoa com Deficiência ou TEA (LC 142/2013)?</summary>
-        <p>
-          Segurados com deficiência física, sensorial, intelectual ou <strong>Transtorno do Espectro Autista (TEA)</strong> possuem regras próprias pela <strong>LC 142/2013</strong>, sem exigência de idade mínima na modalidade por tempo de contribuição e com cálculo mais vantajoso (<strong>100% da média dos 80% maiores salários</strong> desde julho de 1994, sem aplicação do redutor de 60% + 2% da Reforma):
-        </p>
-        <ul>
-          <li><strong>Grau Leve (ex.: TEA Nível 1):</strong> 33 anos de contribuição (homem) ou 28 anos (mulher).</li>
-          <li><strong>Grau Moderado:</strong> 29 anos de contribuição (homem) ou 24 anos (mulher).</li>
-          <li><strong>Grau Grave:</strong> 25 anos de contribuição (homem) ou 20 anos (mulher).</li>
-          <li><strong>Por Idade PCD:</strong> 60 anos (homem) ou 55 anos (mulher), com mínimo de 15 anos de contribuição na condição de pessoa com deficiência.</li>
-        </ul>
-      </details>
-
-      <details class="seo-accordion">
-        <summary>Como funcionam as regras de transição e o cálculo de RMI desde julho de 1994?</summary>
-        <p>
-          Para quem já contribuía antes de 13/11/2019, a auditoria projeta a elegibilidade nas regras vigentes e apura a média salarial atualizada monetariamente desde 07/1994 com aplicação do teto vigente e exportação em PDF e Excel:
-        </p>
-        <ul>
-          <li><strong>Regra de Pontos:</strong> Soma da idade com o tempo líquido de contribuição (mínimo de 35 anos de contribuição para homens e 30 anos para mulheres).</li>
-          <li><strong>Idade Mínima Progressiva:</strong> Exige 35 anos de contribuição (homem) ou 30 anos (mulher) somados à idade mínima progressiva anual.</li>
-          <li><strong>Pedágio de 50% e Pedágio de 100%:</strong> Aplicáveis a quem estava a menos de 2 anos de se aposentar em 2019 (50%) ou para quem busca escapar do fator previdenciário com integralidade da média (100%).</li>
-          <li><strong>Aposentadoria por Idade Urbana:</strong> 65 anos para homens e 62 anos para mulheres, com no mínimo 15 anos de contribuição e 180 meses de carência.</li>
-        </ul>
-      </details>
-
-      <h2 class="seo-section-title">
-        Dúvidas Frequentes sobre o Extrato e Privacidade
-      </h2>
-
-      <details class="seo-accordion">
-        <summary>Como baixar o extrato CNIS completo no Meu INSS para fazer a auditoria?</summary>
-        <p>
-          Acesse o aplicativo ou site <strong>Meu INSS</strong> com sua conta Gov.br, toque em <strong>"Extratos e Comprovantes"</strong> &rarr; <strong>"Extrato de Contribuições (CNIS)"</strong>, role até o final da página, clique em <strong>"Baixar Documento"</strong> e selecione obrigatoriamente a opção <strong>"Vínculos, Contribuições e Remunerações"</strong> em PDF.
-        </p>
-      </details>
-
-      <details class="seo-accordion">
-        <summary>Como o sistema trata vínculos concomitantes (dois empregos ao mesmo tempo)?</summary>
-        <p>
-          Quando o segurado trabalha em duas empresas simultaneamente, o tempo corrido não é contado em dobro (dias sobrepostos são descontados para apurar o tempo líquido real), mas as <strong>remunerações concomitantes são somadas</strong> mês a mês até o limite do teto previdenciário vigente, aumentando o valor final da aposentadoria.
-        </p>
-      </details>
-
-      <details class="seo-accordion">
-        <summary>Meus dados pessoais e o PDF do CNIS ficam armazenados no site?</summary>
-        <p>
-          Não. Em estrita conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD)</strong>, a leitura do arquivo PDF ocorre exclusivamente em memória volátil durante a sessão de análise, sem gravação permanente do extrato ou de documentos pessoais em disco.
-        </p>
-      </details>
-
-      <footer style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #CBD5E1; text-align: center; line-height: 1.6;">
-        <div style="color: #0F293A; font-weight: 700; font-size: 13.5px; margin-bottom: 2px;">
-          Inteligência Previdenciária &amp; Auditoria · Idealizado e desenvolvido por Neivaldo Barbosa de Sá
-        </div>
-        <div style="color: #64748B; font-size: 12.5px; margin-bottom: 12px;">
-          Automação, análise de dados e otimização de processos aplicados à revisão previdenciária.
-        </div>
-        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-          <a href="https://www.youtube.com/@inteligenciaprevidenciaria" target="_blank" rel="noopener noreferrer"
-             style="color: #0F293A; background: #F8FAFC; border: 1px solid #CBD5E1; padding: 5px 14px; border-radius: 20px; text-decoration: none; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-            <span style="color: #DC2626;">▶</span> Canal no YouTube
-          </a>
-          <a href="https://www.linkedin.com/in/neivaldo-barbosa-de-s%C3%A1-4867ba33/" target="_blank" rel="noopener noreferrer"
-             style="color: #0F293A; background: #F8FAFC; border: 1px solid #C59B27; padding: 5px 14px; border-radius: 20px; text-decoration: none; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
-            <span style="color: #0A66C2; font-weight: 900;">in</span> LinkedIn · Projetos &amp; Otimização
-          </a>
-        </div>
-        <div style="font-size: 12px; color: #64748B;">
-          Plataforma privada e independente de auditoria previdenciária — <strong>inteligenciaprevidenciaria.com.br</strong>. Não possui vínculo com o INSS ou órgãos governamentais.
-        </div>
-      </footer>
-    </section>
-  </div>
 
   <script type="application/ld+json">
   {
