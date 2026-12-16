@@ -32,23 +32,21 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       width: 100%;
-      min-height: 100%;
       overflow-x: hidden;
       overflow-y: auto;
       background-color: #F8FAFC;
     }
     #app-frame {
       width: 100%;
-      height: 520px;
-      min-height: 480px;
+      height: 460px;
+      min-height: 420px;
       border: none;
       display: block;
-      transition: height 0.15s ease;
     }
     @media (max-width: 768px) {
       #app-frame {
-        height: 760px;
-        min-height: 720px;
+        height: 680px;
+        min-height: 640px;
       }
     }
   </style>
@@ -73,7 +71,7 @@
 
     window.addEventListener('message', function(event) {
       if (event.data && event.data.type === 'STREAMLIT_HEIGHT' && typeof event.data.height === 'number') {
-        const alturaMinima = window.innerWidth <= 768 ? 720 : 480;
+        const alturaMinima = window.innerWidth <= 768 ? 640 : 420;
         frame.style.height = Math.max(event.data.height + 4, alturaMinima) + 'px';
       }
     });
