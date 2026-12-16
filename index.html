@@ -43,37 +43,38 @@
       #app-frame { height: 960px; min-height: 900px; }
     }
     .seo-wrapper {
+      max-width: 1180px;
       width: 100%;
-      padding: 6px 16px 40px 16px;
+      margin: 0 auto;
+      padding: 4px 16px 36px 16px;
     }
     .seo-card {
-      max-width: 980px;
+      width: 100%;
       margin: 0 auto;
-      padding: 28px 24px;
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-top: 4px solid #C59B27;
-      border-radius: 12px;
+      padding: 18px 20px;
+      background: #FCFBF7;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: #0F293A;
-      line-height: 1.6;
-      box-shadow: 0 4px 14px rgba(15, 41, 58, 0.06);
+      line-height: 1.55;
+      box-shadow: 0 2px 8px rgba(15, 41, 58, 0.04);
     }
     .seo-section-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      color: #0F293A;
-      margin: 22px 0 10px 0;
-      padding-bottom: 5px;
-      border-bottom: 1.5px solid #E2E8F0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #334155;
+      margin: 18px 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #E2E8F0;
     }
     .seo-accordion {
-      background: #F8FAFC;
+      background: #FFFFFF;
       border: 1px solid #E2E8F0;
-      border-left: 3.5px solid #0F293A;
+      border-left: 3px solid #94A3B8;
       border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
+      padding: 9px 13px;
+      margin-bottom: 7px;
     }
     .seo-accordion[open] {
       background: #FFFDF5;
@@ -81,27 +82,21 @@
       border-left-color: #C59B27;
     }
     .seo-accordion summary {
-      font-weight: 700;
-      font-size: 14px;
+      font-weight: 600;
+      font-size: 13.5px;
       cursor: pointer;
       color: #0F293A;
     }
     .seo-accordion p, .seo-accordion ul {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #475569;
-      margin: 8px 0 0 0;
+      margin: 7px 0 0 0;
     }
     .seo-accordion ul {
       padding-left: 18px;
     }
     .seo-accordion li {
       margin-bottom: 4px;
-    }
-    @media (min-width: 769px) {
-      .seo-wrapper {
-        padding-left: calc(315px + 24px);
-        padding-right: 24px;
-      }
     }
   </style>
 </head>
@@ -126,52 +121,52 @@
     window.addEventListener('message', function(event) {
       if (event.data && event.data.type === 'STREAMLIT_HEIGHT' && typeof event.data.height === 'number') {
         const alturaMinima = window.innerWidth <= 768 ? 880 : 580;
-        frame.style.height = Math.max(event.data.height + 16, alturaMinima) + 'px';
+        frame.style.height = Math.max(event.data.height + 8, alturaMinima) + 'px';
       }
     });
   </script>
 
-  <!-- BLOCO SEO ESTRUTURADO PARA INDEXAÇÃO ORGÂNICA -->
+  <!-- BLOCO COMPLEMENTAR DE CONSULTA E REFERÊNCIA -->
   <div class="seo-wrapper">
-    <section class="seo-card" aria-label="Guia Completo de Auditoria CNIS e Planejamento Previdenciário">
+    <section class="seo-card" aria-label="Guia de Referência de Auditoria CNIS e Planejamento Previdenciário">
 
-      <header style="margin-bottom: 18px;">
-        <span style="display: inline-block; background: #FFFDF5; color: #8A6810; border: 1px solid #C59B27; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; text-transform: uppercase;">
-          Inteligência Previdenciária &amp; Auditoria
+      <header style="margin-bottom: 14px;">
+        <span style="display: inline-block; background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; text-transform: uppercase;">
+          Guia de Consulta · CNIS e INSS
         </span>
-        <h1 style="font-size: 22px; font-weight: 800; color: #0F293A; margin: 8px 0 6px 0;">
-          Auditoria CNIS: Entenda seu CNIS (INSS), Corrija Pendências e Simule sua Aposentadoria
+        <h1 style="font-size: 18px; font-weight: 700; color: #0F293A; margin: 6px 0 4px 0;">
+          Referência Rápida: Indicadores do CNIS, Regras de Aposentadoria e Dúvidas Frequentes
         </h1>
-        <p style="font-size: 14.5px; color: #334155; margin: 0;">
-          Entenda seu <strong>CNIS (Cadastro Nacional de Informações Sociais)</strong> antes de pedir a aposentadoria. A plataforma <strong>Inteligência Previdenciária &amp; Auditoria</strong> lê automaticamente o extrato oficial emitido no Meu INSS, aponta vínculos sem data de encerramento, identifica indicadores ocultos do INSS e calcula seu tempo líquido e o valor estimado do benefício (RMI).
+        <p style="font-size: 13px; color: #475569; margin: 0;">
+          Consulta complementar sobre siglas e indicadores do <strong>CNIS (Cadastro Nacional de Informações Sociais)</strong>, modalidades previdenciárias e dúvidas comuns antes ou depois da leitura do seu extrato acima.
         </p>
       </header>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0;">
-        <article style="background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #0F293A; border-radius: 8px; padding: 14px;">
-          <h2 style="font-size: 15.5px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            1. Entenda seu CNIS e Corrija Pendências
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 14px 0;">
+        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #0F293A; border-radius: 8px; padding: 12px;">
+          <h2 style="font-size: 14px; font-weight: 700; color: #0F293A; margin: 0 0 4px 0;">
+            1. Pendências e Indicadores no Extrato
           </h2>
-          <p style="font-size: 13.5px; color: #475569; margin: 0;">
-            Varredura automatizada de alertas críticos do INSS como <strong>PREC-MENOR-MIN</strong> (recolhimento abaixo do mínimo), <strong>PEXT</strong> (vínculo extemporâneo), <strong>IEAN</strong> (exposição a agentes nocivos), <strong>IREM-INDPEND</strong> e períodos concomitantes sobrepostos.
+          <p style="font-size: 12.5px; color: #475569; margin: 0;">
+            Referência sobre alertas como <strong>PREC-MENOR-MIN</strong>, <strong>PEXT</strong>, <strong>IEAN</strong>, <strong>IREM-INDPEND</strong> e vínculos sem data de encerramento.
           </p>
         </article>
 
-        <article style="background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #C59B27; border-radius: 8px; padding: 14px;">
-          <h2 style="font-size: 15.5px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            2. Aposentadoria PCD / TEA (LC 142/2013) e Especial
+        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #C59B27; border-radius: 8px; padding: 12px;">
+          <h2 style="font-size: 14px; font-weight: 700; color: #0F293A; margin: 0 0 4px 0;">
+            2. Regras PCD / TEA (LC 142/2013) e Transição
           </h2>
-          <p style="font-size: 13.5px; color: #475569; margin: 0;">
-            Simulação comparativa entre <strong>Regra Comum</strong>, <strong>Aposentadoria Especial</strong> (conversão de tempo insalubre/periculoso até 13/11/2019 com fatores 1.4 e 1.2) e <strong>Aposentadoria da Pessoa com Deficiência ou TEA</strong> pela Lei Complementar 142/2013.
+          <p style="font-size: 12.5px; color: #475569; margin: 0;">
+            Critérios gerais de tempo de contribuição, deficiência/TEA pela <strong>LC 142/2013</strong>, conversão de tempo especial até 13/11/2019 e regras de transição.
           </p>
         </article>
 
-        <article style="background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #0F293A; border-radius: 8px; padding: 14px;">
-          <h2 style="font-size: 15.5px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            3. Cálculo de RMI desde Julho de 1994
+        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 3px solid #64748B; border-radius: 8px; padding: 12px;">
+          <h2 style="font-size: 14px; font-weight: 700; color: #0F293A; margin: 0 0 4px 0;">
+            3. Memória de Cálculo e Exportação
           </h2>
-          <p style="font-size: 13.5px; color: #475569; margin: 0;">
-            Apuração da média salarial atualizada monetariamente desde 07/1994, aplicação do teto previdenciário vigente e geração de <strong>Dossiê Executivo em PDF</strong> e <strong>Planilha Detalhada em Excel (.xlsx)</strong>.
+          <p style="font-size: 12.5px; color: #475569; margin: 0;">
+            Como funciona a leitura do CNIS, o cálculo de RMI desde 07/1994 e a exportação dos relatórios no aplicativo principal acima.
           </p>
         </article>
       </div>
@@ -268,7 +263,7 @@
         </p>
       </details>
 
-      <footer style="margin-top: 22px; padding-top: 16px; border-top: 1px solid #CBD5E1; text-align: center; line-height: 1.6;">
+      <footer style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #CBD5E1; text-align: center; line-height: 1.6;">
         <div style="color: #0F293A; font-weight: 700; font-size: 13.5px; margin-bottom: 2px;">
           Inteligência Previdenciária &amp; Auditoria · Idealizado e desenvolvido por Neivaldo Barbosa de Sá
         </div>
