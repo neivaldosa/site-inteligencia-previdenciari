@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inteligência Previdenciária & Auditoria | Diagnóstico Estratégico de Aposentadoria e CNIS</title>
-  <meta name="description" content="Auditoria técnica automatizada do extrato CNIS (Meu INSS). Descubra pendências, vínculos em aberto, tempo real de contribuição, enquadramento PCD (LC 142/2013) e projeção de aposentadoria." />
+  <title>Auditoria CNIS: Entenda seu CNIS e Calcule sua Aposentadoria | Inteligência Previdenciária</title>
+  <meta name="description" content="Auditoria CNIS completa: entenda seu CNIS (Meu INSS), descubra pendências ocultas (PREC-MENOR-MIN, PEXT, IEAN), vínculos em aberto, tempo real de contribuição, regra PCD (LC 142/2013) e valor da aposentadoria." />
+  <meta name="keywords" content="auditoria CNIS, entenda seu CNIS, extrato CNIS Meu INSS, análise CNIS, PREC-MENOR-MIN, PEXT, IEAN, IREM-INDPEND, tempo concomitante INSS, aposentadoria PCD LC 142/2013, aposentadoria especial PPP, cálculo RMI" />
+  <link rel="canonical" href="https://inteligenciaprevidenciaria.com.br/" />
   <link rel="icon" type="image/png" sizes="48x48" href="/Logo_10kb.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/Logo_10kb.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/Logo_10kb.png" />
@@ -47,6 +49,44 @@
       line-height: 1.6;
       box-shadow: 0 4px 14px rgba(15, 41, 58, 0.06);
     }
+    .seo-section-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0F293A;
+      margin: 22px 0 10px 0;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid #E2E8F0;
+    }
+    .seo-accordion {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-left: 3.5px solid #0F293A;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .seo-accordion[open] {
+      background: #FFFDF5;
+      border-color: #E5D39B;
+      border-left-color: #C59B27;
+    }
+    .seo-accordion summary {
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: #0F293A;
+    }
+    .seo-accordion p, .seo-accordion ul {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 8px 0 0 0;
+    }
+    .seo-accordion ul {
+      padding-left: 18px;
+    }
+    .seo-accordion li {
+      margin-bottom: 4px;
+    }
     @media (min-width: 769px) {
       .seo-wrapper {
         padding-left: calc(315px + 24px);
@@ -59,7 +99,7 @@
   <iframe
     id="app-frame"
     src="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/?embed=true&embed_options=light_theme"
-    title="Inteligência Previdenciária & Auditoria"
+    title="Auditoria CNIS e Planejamento Previdenciário - Inteligência Previdenciária"
     allow="clipboard-write; fullscreen"
     loading="eager">
   </iframe>
@@ -75,33 +115,33 @@
 
   <!-- BLOCO SEO ESTRUTURADO PARA INDEXAÇÃO ORGÂNICA -->
   <div class="seo-wrapper">
-    <section class="seo-card" aria-label="Informações sobre Auditoria Técnica do CNIS e Planejamento Previdenciário">
+    <section class="seo-card" aria-label="Guia Completo de Auditoria CNIS e Planejamento Previdenciário">
 
       <header style="margin-bottom: 18px;">
         <span style="display: inline-block; background: #FFFDF5; color: #8A6810; border: 1px solid #C59B27; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; text-transform: uppercase;">
           Inteligência Previdenciária &amp; Auditoria
         </span>
         <h1 style="font-size: 22px; font-weight: 800; color: #0F293A; margin: 8px 0 6px 0;">
-          Auditoria Automatizada do CNIS (INSS), Cálculo de Tempo de Contribuição e Simulação de Aposentadoria
+          Auditoria CNIS: Entenda seu CNIS (INSS), Corrija Pendências e Simule sua Aposentadoria
         </h1>
         <p style="font-size: 14.5px; color: #334155; margin: 0;">
-          A <strong>Inteligência Previdenciária &amp; Auditoria</strong> analisa o extrato previdenciário oficial (<strong>CNIS — Cadastro Nacional de Informações Sociais</strong>) emitido no Meu INSS para identificar pendências cadastrais, vínculos sem data de encerramento, contribuições abaixo do salário mínimo e oportunidades de antecipação ou aumento do valor do benefício (RMI).
+          Entenda seu <strong>CNIS (Cadastro Nacional de Informações Sociais)</strong> antes de pedir a aposentadoria. A plataforma <strong>Inteligência Previdenciária &amp; Auditoria</strong> lê automaticamente o extrato oficial emitido no Meu INSS, aponta vínculos sem data de encerramento, identifica indicadores ocultos do INSS e calcula seu tempo líquido e o valor estimado do benefício (RMI).
         </p>
       </header>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0;">
         <article style="background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #0F293A; border-radius: 8px; padding: 14px;">
           <h2 style="font-size: 15.5px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            Correção de Indicadores e Pendências no CNIS
+            1. Entenda seu CNIS e Corrija Pendências
           </h2>
           <p style="font-size: 13.5px; color: #475569; margin: 0;">
-            Verificação automatizada de alertas críticos do INSS como <strong>PREC-MENOR-MIN</strong> (recolhimento abaixo do mínimo), <strong>PEXT</strong> (pendência de vínculo extemporâneo), <strong>IEAN</strong> (exposição a agentes nocivos) e períodos concomitantes sobrepostos.
+            Varredura automatizada de alertas críticos do INSS como <strong>PREC-MENOR-MIN</strong> (recolhimento abaixo do mínimo), <strong>PEXT</strong> (vínculo extemporâneo), <strong>IEAN</strong> (exposição a agentes nocivos), <strong>IREM-INDPEND</strong> e períodos concomitantes sobrepostos.
           </p>
         </article>
 
         <article style="background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #C59B27; border-radius: 8px; padding: 14px;">
           <h2 style="font-size: 15.5px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            Aposentadoria PCD / TEA (LC 142/2013) e Especial
+            2. Aposentadoria PCD / TEA (LC 142/2013) e Especial
           </h2>
           <p style="font-size: 13.5px; color: #475569; margin: 0;">
             Simulação comparativa entre <strong>Regra Comum</strong>, <strong>Aposentadoria Especial</strong> (conversão de tempo insalubre/periculoso até 13/11/2019 com fatores 1.4 e 1.2) e <strong>Aposentadoria da Pessoa com Deficiência ou TEA</strong> pela Lei Complementar 142/2013.
@@ -110,7 +150,7 @@
 
         <article style="background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #0F293A; border-radius: 8px; padding: 14px;">
           <h2 style="font-size: 15.5px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            Cálculo de RMI desde Julho de 1994
+            3. Cálculo de RMI desde Julho de 1994
           </h2>
           <p style="font-size: 13.5px; color: #475569; margin: 0;">
             Apuração da média salarial atualizada monetariamente desde 07/1994, aplicação do teto previdenciário vigente e geração de <strong>Dossiê Executivo em PDF</strong> e <strong>Planilha Detalhada em Excel (.xlsx)</strong>.
@@ -118,38 +158,97 @@
         </article>
       </div>
 
-      <div style="margin-top: 16px;">
-        <h2 style="font-size: 16.5px; font-weight: 800; color: #0F293A; margin: 0 0 10px 0;">
-          Perguntas Frequentes sobre Auditoria e Correção do CNIS
-        </h2>
+      <!-- DICIONÁRIO DE INDICADORES DO CNIS -->
+      <h2 class="seo-section-title">
+        Dicionário de Indicadores e Siglas do CNIS (Meu INSS)
+      </h2>
 
-        <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;">
-          <summary style="font-weight: 700; font-size: 14px; cursor: pointer; color: #0F293A;">
-            Como saber se existe erro ou pendência no meu extrato CNIS?
-          </summary>
-          <p style="font-size: 13.5px; color: #475569; margin: 8px 0 0 0;">
-            Ao baixar o PDF completo de Vínculos, Contribuições e Remunerações no Meu INSS e enviá-lo na ferramenta acima, o sistema lê cada vínculo empregatício e contribuição individual, apontando datas em aberto, salários zerados e indicadores restritivos do INSS.
-          </p>
-        </details>
+      <details class="seo-accordion">
+        <summary>O que significa PREC-MENOR-MIN no extrato CNIS?</summary>
+        <p>
+          O indicador <strong>PREC-MENOR-MIN</strong> aponta que a contribuição recolhida naquele mês ficou abaixo do salário mínimo nacional vigente (muito comum em contratos intermitentes, trabalho parcial, MEI ou demissões no início do mês). Desde a Reforma da Previdência (EC 103/2019), competências abaixo do mínimo <strong>não contam como tempo de contribuição nem carência</strong>, a menos que o segurado faça o agrupamento de competências, utilize excedente de outro mês do mesmo ano ou pague o DARF de complementação.
+        </p>
+      </details>
 
-        <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;">
-          <summary style="font-weight: 700; font-size: 14px; cursor: pointer; color: #0F293A;">
-            O que significa o indicador PREC-MENOR-MIN no CNIS?
-          </summary>
-          <p style="font-size: 13.5px; color: #475569; margin: 8px 0 0 0;">
-            Indica que naquela competência o recolhimento ficou abaixo do salário mínimo vigente. Sem complementação, agrupamento ou utilização de excedente (EC 103/2019), o INSS pode desconsiderar o mês na contagem de carência e tempo de contribuição.
-          </p>
-        </details>
+      <details class="seo-accordion">
+        <summary>O que significa PEXT (Pendência de Vínculo Extemporâneo) no CNIS?</summary>
+        <p>
+          O código <strong>PEXT</strong> indica que o vínculo empregatício ou a data de início/término foi incluído ou alterado fora do prazo legal pelo empregador (por exemplo, via GFIP ou eSocial retroativo). O INSS bloqueia automaticamente o cômputo desse período até que o segurado apresente provas contemporâneas como Carteira de Trabalho (CTPS), ficha de registro, contracheques ou extrato analítico do FGTS.
+        </p>
+      </details>
 
-        <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px;">
-          <summary style="font-weight: 700; font-size: 14px; cursor: pointer; color: #0F293A;">
-            Meus dados pessoais e o PDF do CNIS ficam armazenados no site?
-          </summary>
-          <p style="font-size: 13.5px; color: #475569; margin: 8px 0 0 0;">
-            Não. Em conformidade com a LGPD, o processamento do arquivo PDF ocorre exclusivamente em memória durante a sessão de análise, sem gravação permanente do extrato em disco.
-          </p>
-        </details>
-      </div>
+      <details class="seo-accordion">
+        <summary>O que significa IEAN no CNIS e como ele aumenta o tempo de aposentadoria?</summary>
+        <p>
+          A sigla <strong>IEAN</strong> significa <em>Indicador de Exposição a Agentes Nocivos</em>. Quando aparece no CNIS, sinaliza que a empresa informou exposição a agentes insalubres, químicos, físicos ou biológicos (códigos GFIP 01 a 04). Para períodos trabalhados até <strong>13/11/2019</strong>, esse tempo especial pode ser convertido em tempo comum com acréscimo de <strong>40% para homens (fator 1.4)</strong> e <strong>20% para mulheres (fator 1.2)</strong>, mediante apresentação do PPP (Perfil Profissiográfico Previdenciário).
+        </p>
+      </details>
+
+      <details class="seo-accordion">
+        <summary>O que significam IREM-INDPEND, PREM-FAP e vínculo sem data fim no CNIS?</summary>
+        <ul>
+          <li><strong>IREM-INDPEND:</strong> Indica remuneração com indicador de pendência — o salário aparece no extrato, mas pode ser ignorado no cálculo da média se não for comprovado.</li>
+          <li><strong>PREM-FAP:</strong> Remuneração informada acima do teto previdenciário ou com divergência de recolhimento patronal, exigindo conferência no cálculo da RMI.</li>
+          <li><strong>Vínculo sem data de encerramento (Data Fim em branco):</strong> Quando o empregador não enviou a baixa no eSocial/CAGED, o sistema do INSS pode travar a análise do tempo total até que a baixa seja comprovada com CTPS ou TRCT.</li>
+        </ul>
+      </details>
+
+      <!-- GUIA DE REGRAS DE APOSENTADORIA -->
+      <h2 class="seo-section-title">
+        Regras de Aposentadoria Simuladas na Auditoria do CNIS
+      </h2>
+
+      <details class="seo-accordion">
+        <summary>Aposentadoria da Pessoa com Deficiência ou TEA (Lei Complementar 142/2013)</summary>
+        <p>
+          Segurados com deficiência física, sensorial, intelectual ou <strong>Transtorno do Espectro Autista (TEA)</strong> possuem regras próprias pela <strong>LC 142/2013</strong>, sem exigência de idade mínima na modalidade por tempo de contribuição e com cálculo mais vantajoso (<strong>100% da média dos 80% maiores salários</strong> desde julho de 1994, sem aplicação do redutor de 60% + 2% da Reforma):
+        </p>
+        <ul>
+          <li><strong>Grau Leve (ex.: TEA Nível 1):</strong> 33 anos de contribuição (homem) ou 28 anos (mulher).</li>
+          <li><strong>Grau Moderado:</strong> 29 anos de contribuição (homem) ou 24 anos (mulher).</li>
+          <li><strong>Grau Grave:</strong> 25 anos de contribuição (homem) ou 20 anos (mulher).</li>
+          <li><strong>Por Idade PCD:</strong> 60 anos (homem) ou 55 anos (mulher), com mínimo de 15 anos de contribuição na condição de pessoa com deficiência.</li>
+        </ul>
+      </details>
+
+      <details class="seo-accordion">
+        <summary>Regras de Transição da Reforma da Previdência (Pontos, Idade Progressiva e Pedágios)</summary>
+        <p>
+          Para quem já contribuía antes de 13/11/2019, a auditoria projeta automaticamente a data mais próxima de elegibilidade nas regras vigentes:
+        </p>
+        <ul>
+          <li><strong>Regra de Pontos:</strong> Soma da idade com o tempo líquido de contribuição (mínimo de 35 anos de contribuição para homens e 30 anos para mulheres).</li>
+          <li><strong>Idade Mínima Progressiva:</strong> Exige 35 anos de contribuição (homem) ou 30 anos (mulher) somados à idade mínima progressiva anual.</li>
+          <li><strong>Pedágio de 50% e Pedágio de 100%:</strong> Aplicáveis a quem estava a menos de 2 anos de se aposentar em 2019 (50%) ou para quem busca escapar do fator previdenciário com integralidade da média (100%).</li>
+          <li><strong>Aposentadoria por Idade Urbana:</strong> 65 anos para homens e 62 anos para mulheres, com no mínimo 15 anos de contribuição e 180 meses de carência.</li>
+        </ul>
+      </details>
+
+      <!-- PERGUNTAS FREQUENTES -->
+      <h2 class="seo-section-title">
+        Perguntas Frequentes sobre Auditoria e Correção do CNIS
+      </h2>
+
+      <details class="seo-accordion">
+        <summary>Como baixar o extrato CNIS completo no Meu INSS para fazer a auditoria?</summary>
+        <p>
+          Acesse o aplicativo ou site <strong>Meu INSS</strong> com sua conta Gov.br, toque em <strong>"Extratos e Comprovantes"</strong> &rarr; <strong>"Extrato de Contribuições (CNIS)"</strong>, role até o final da página, clique em <strong>"Baixar Documento"</strong> e selecione obrigatoriamente a opção <strong>"Vínculos, Contribuições e Remunerações"</strong> em PDF.
+        </p>
+      </details>
+
+      <details class="seo-accordion">
+        <summary>Como o sistema trata vínculos concomitantes (dois empregos ao mesmo tempo)?</summary>
+        <p>
+          Quando o segurado trabalha em duas empresas simultaneamente, o tempo corrido não é contado em dobro (dias sobrepostos são descontados para apurar o tempo líquido real), mas as <strong>remunerações concomitantes são somadas</strong> mês a mês até o limite do teto previdenciário vigente, aumentando o valor final da aposentadoria.
+        </p>
+      </details>
+
+      <details class="seo-accordion">
+        <summary>Meus dados pessoais e o PDF do CNIS ficam armazenados no site?</summary>
+        <p>
+          Não. Em estrita conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD)</strong>, a leitura do arquivo PDF ocorre exclusivamente em memória volátil durante a sessão de análise, sem gravação permanente do extrato ou de documentos pessoais em disco.
+        </p>
+      </details>
 
       <footer style="margin-top: 22px; padding-top: 16px; border-top: 1px solid #CBD5E1; text-align: center; line-height: 1.6;">
         <div style="color: #0F293A; font-weight: 700; font-size: 13.5px; margin-bottom: 2px;">
@@ -178,31 +277,61 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "Como saber se existe erro ou pendência no meu extrato CNIS?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ao baixar o PDF completo de Vínculos, Contribuições e Remunerações no Meu INSS e enviá-lo na plataforma Inteligência Previdenciária & Auditoria, o sistema analisa cada vínculo e contribuição, apontando datas em aberto, salários zerados e indicadores restritivos do INSS."
-        }
+        "@type": "WebApplication",
+        "name": "Inteligência Previdenciária & Auditoria",
+        "alternateName": "Auditoria CNIS - Entenda seu CNIS",
+        "url": "https://inteligenciaprevidenciaria.com.br/",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "description": "Auditoria CNIS completa: entenda seu CNIS (Meu INSS), identifique indicadores ocultos (PREC-MENOR-MIN, PEXT, IEAN, IREM-INDPEND), calcule tempo concomitante, aposentadoria especial, regra PCD (LC 142/2013) e estimativa de RMI."
       },
       {
-        "@type": "Question",
-        "name": "O que significa o indicador PREC-MENOR-MIN no CNIS?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Indica que naquela competência o recolhimento ficou abaixo do salário mínimo vigente. Sem complementação, agrupamento ou utilização de excedente (EC 103/2019), o INSS pode desconsiderar o mês na contagem de carência e tempo de contribuição."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Meus dados pessoais e o PDF do CNIS ficam armazenados no site?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Não. Em conformidade com a LGPD, o processamento do arquivo PDF ocorre exclusivamente em memória durante a sessão de análise, sem gravação permanente do extrato em disco."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O que significa PREC-MENOR-MIN no extrato CNIS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O indicador PREC-MENOR-MIN aponta que a contribuição recolhida naquele mês ficou abaixo do salário mínimo nacional vigente. Sem agrupamento, uso de excedente ou complementação via DARF, o INSS desconsidera o mês na contagem de carência e tempo de contribuição."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que significa PEXT (Pendência de Vínculo Extemporâneo) no CNIS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O código PEXT indica que o vínculo empregatício ou suas datas foram incluídos ou alterados fora do prazo legal. O INSS exige provas contemporâneas como CTPS, ficha de registro, contracheques ou extrato analítico do FGTS para validar o período."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que significa IEAN no CNIS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IEAN significa Indicador de Exposição a Agentes Nocivos. Sinaliza períodos com exposição insalubre ou periculosa que, até 13/11/2019, podem ser convertidos em tempo comum com acréscimo de 40% para homens (1.4) e 20% para mulheres (1.2) mediante PPP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como baixar o extrato CNIS completo no Meu INSS para fazer a auditoria?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Acesse o Meu INSS com sua conta Gov.br, entre em Extratos e Comprovantes, selecione Extrato de Contribuições (CNIS), clique em Baixar Documento e escolha a opção Vínculos, Contribuições e Remunerações em PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Meus dados pessoais e o PDF do CNIS ficam armazenados no site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. Em conformidade com a LGPD, o processamento do arquivo PDF ocorre exclusivamente em memória durante a sessão de análise, sem gravação permanente do extrato em disco."
+            }
+          }
+        ]
       }
     ]
   }
