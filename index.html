@@ -3,205 +3,633 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inteligência Previdenciária & Auditoria | Diagnóstico Estratégico de Aposentadoria e CNIS</title>
-  <meta name="description" content="Auditoria técnica automatizada do extrato CNIS (Meu INSS). Descubra pendências, vínculos em aberto, tempo real de contribuição, enquadramento PCD (LC 142/2013) e projeção de aposentadoria." />
-  <link rel="icon" type="image/png" sizes="48x48" href="/Logo_10kb.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/Logo_10kb.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/Logo_10kb.png" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18585331316"></script>
+  <title>Inteligência Previdenciária — Análise e Simulação de CNIS</title>
+  <meta name="description" content="Envie o extrato do Meu INSS e receba uma prévia gratuita na hora. Dossiê completo com plano de ação em PDF e Excel por R$ 19,90." />
+
+  <!-- Google Tag Manager (GTM-5296H925) -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5296H925');
+  </script>
+
+  <!-- Conversão Google Ads (dispara somente quando retornar com ?pagamento=aprovado) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-18585331316');
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('pagamento') === 'aprovado') {
-      const valor = parseFloat(params.get('valor')) || 19.90;
-      gtag('event', 'conversion', {
-        'send_to': 'AW-18585331316/9oKwCJaugsIdEPTMlp5F',
-        'value': valor,
-        'currency': 'BRL',
-        'transaction_id': params.get('payment_id') || String(Date.now())
-      });
-    }
-  </script>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-      background-color: #F0F2F6;
-    }
-    #app-frame {
-      width: 100%;
-      height: 92vh;
-      min-height: 760px;
-      border: none;
-      display: block;
-    }
-    .seo-outer-wrap {
-      width: 100%;
-      padding: 16px 16px 40px 16px;
-      background-color: #F0F2F6;
-    }
-    @media (min-width: 769px) {
-      .seo-outer-wrap {
-        margin-left: 315px;
-        width: calc(100% - 315px);
-        padding: 18px 28px 44px 28px;
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('pagamento') === 'aprovado') {
+        const valor = parseFloat(params.get('valor')) || 19.90;
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18585331316/9oKwCJaugsIdEPTMlp5F',
+          'value': valor,
+          'currency': 'BRL'
+        });
       }
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f3d6e;
+      --primary-hover: #0a2b4f;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --max-w: 1080px;
     }
-    .seo-card {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 26px 24px;
-      background: #F8FAFC;
-      border: 1px solid #CBD5E1;
-      border-top: 4px solid #C59B27;
-      border-radius: 12px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: #0F293A;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      box-shadow: 0 3px 10px rgba(15, 41, 58, 0.05);
+      -webkit-font-smoothing: antialiased;
     }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header simples */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    @media (max-width: 680px) {
+      .nav-links a.hide-mobile { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      padding: 56px 0 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      max-width: 820px;
+      margin: 0 auto 16px;
+    }
+    .subtitle {
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .subtitle strong { color: var(--text); }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.1s ease, background 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+
+    .trust-line {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Seções */
+    section { padding: 56px 0; }
+    section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      text-align: center;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .section-lead {
+      text-align: center;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+
+    /* Duas colunas: O que você recebe */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card ul li {
+      padding-left: 24px;
+      position: relative;
+      font-size: 0.96rem;
+    }
+    .card ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Placeholder para exemplo PDF */
+    .example-box {
+      background: #f1f5f9;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .example-box p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Como funciona */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .step p { font-size: 0.94rem; color: var(--muted); }
+    .step a { color: var(--primary); font-weight: 600; text-decoration: none; }
+
+    /* Alerta / Por que conferir */
+    .callout {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff7ed;
+      border-left: 4px solid #ea580c;
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .callout h2 { text-align: left; font-size: 1.3rem; margin-bottom: 10px; color: #9a3412; }
+    .callout p { color: #7c2d12; font-size: 0.98rem; }
+
+    /* Planos */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 24px rgba(15, 61, 110, 0.08);
+    }
+    .plan-name { font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .plan-price { font-size: 1.9rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .plan-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .plan ul { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .plan ul li { font-size: 0.94rem; padding-left: 22px; position: relative; }
+    .plan ul li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .plan .btn { width: 100%; }
+
+    .pass-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Sobre */
+    .about {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .about-links {
+      margin: 14px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .about-links a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.94rem;
+    }
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      font-style: italic;
+    }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    details p {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    details a { color: var(--primary); }
+
+    /* Rodapé */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 32px 0 40px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    footer p { margin-bottom: 8px; }
+    footer a { color: #93c5fd; text-decoration: none; margin: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+
+    /* WhatsApp flutuante discreto */
+    .whatsapp-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 30;
+    }
+    .whatsapp-float:hover { background: #1ebe5d; }
   </style>
 </head>
 <body>
-  <iframe
-    id="app-frame"
-    src="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/?embed=true&embed_options=light_theme"
-    title="Inteligência Previdenciária & Auditoria"
-    allow="clipboard-write; fullscreen"
-    loading="eager">
-  </iframe>
 
-  <script>
-    const query = window.location.search;
-    if (query) {
-      const cleanQuery = query.replace(/^\?/, '&');
-      document.getElementById('app-frame').src =
-        'https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/?embed=true&embed_options=light_theme' + cleanQuery;
-    }
-  </script>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Inteligência Previdenciária</a>
+      <nav class="nav-links">
+        <a href="#como-funciona" class="hide-mobile">Como funciona</a>
+        <a href="#planos" class="hide-mobile">Planos</a>
+        <a href="#faq" class="hide-mobile">Dúvidas</a>
+        <a href="#planos" style="color: var(--primary); font-weight: 700;">Ver preços</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- BLOCO SEO ESTRUTURADO ALINHADO À ÁREA PRINCIPAL -->
-  <div class="seo-outer-wrap">
-    <section class="seo-card" aria-label="Informações sobre Auditoria Técnica do CNIS e Planejamento Previdenciário">
+  <!-- Acima da dobra -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Prévia grátis + dossiê completo por R$ 19,90</span>
+      <h1>Descubra quando você se aposenta, quanto deve receber e se há erros no seu CNIS</h1>
+      <p class="subtitle">
+        Envie o extrato do Meu INSS e receba uma prévia gratuita na hora. Se quiser o dossiê completo, com o passo a passo para corrigir pendências, são só <strong>R$ 19,90</strong> — sem pagar consultoria.
+      </p>
 
-      <header style="margin-bottom: 18px;">
-        <span style="display: inline-block; background: #FFFDF5; color: #8A6810; border: 1px solid #C59B27; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; text-transform: uppercase;">
-          Inteligência Previdenciária &amp; Auditoria
-        </span>
-        <h1 style="font-size: 21px; font-weight: 800; color: #0F293A; margin: 8px 0 6px 0;">
-          Auditoria Automatizada do CNIS (INSS), Cálculo de Tempo de Contribuição e Simulação de Aposentadoria
-        </h1>
-        <p style="font-size: 14px; color: #334155; margin: 0;">
-          A <strong>Inteligência Previdenciária &amp; Auditoria</strong> analisa o extrato previdenciário oficial (<strong>CNIS — Cadastro Nacional de Informações Sociais</strong>) emitido no Meu INSS para identificar pendências cadastrais, vínculos sem data de encerramento, contribuições abaixo do salário mínimo e oportunidades de antecipação ou aumento do valor do benefício (RMI).
+      <div class="cta-group">
+        <!-- TROQUE o href pela URL real do seu app Streamlit -->
+        <a href="https://SEU-APP.streamlit.app/" class="btn btn-primary">Fazer meu diagnóstico grátis</a>
+        <a href="#exemplo-relatorio" class="btn btn-secondary">Ver um exemplo do relatório</a>
+      </div>
+
+      <p class="trust-line">
+        🔒 Seu CNIS é processado em memória e não fica gravado em disco · Ferramenta privada, sem vínculo com o INSS · Pagamento via Pix ou cartão
+      </p>
+    </div>
+  </section>
+
+  <!-- Antes de enviar: veja o que você recebe -->
+  <section id="exemplo-relatorio" class="alt">
+    <div class="container">
+      <h2>Antes de enviar: veja o que você recebe</h2>
+      <p class="section-lead">Conheça exatamente o formato do relatório antes de subir seu extrato do Meu INSS.</p>
+
+      <div class="example-box">
+        <p><strong>Exemplo anonimizado do Dossiê em PDF</strong> — veja como os vínculos, pendências e projeções aparecem de forma clara e organizada.</p>
+        <!-- TROQUE pelo link do seu PDF de exemplo anonimizado hospedado no site -->
+        <a href="/exemplo-dossie-anonimizado.pdf" target="_blank" rel="noopener" class="btn btn-secondary">Abrir exemplo em PDF</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Na prévia gratuita você já vê:</h3>
+          <ul>
+            <li>Seu tempo de contribuição estimado</li>
+            <li>Quantos vínculos foram encontrados</li>
+            <li>Alertas de possíveis erros e períodos faltando</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>No dossiê completo você recebe:</h3>
+          <ul>
+            <li>Tradução do seu CNIS em linguagem simples</li>
+            <li>Tempo de contribuição exato e projeção de aposentadoria</li>
+            <li>Comparativo das regras: comum, especial (insalubridade/PPP) e PCD/TEA</li>
+            <li>Cálculo do valor estimado do benefício (RMI)</li>
+            <li>Plano de ação: o que corrigir, onde e com quais documentos</li>
+            <li>Tudo em PDF e Excel, para guardar ou levar a um profissional</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section id="como-funciona">
+    <div class="container">
+      <h2>Como funciona</h2>
+      <p class="section-lead">Simples, rápido e direto no celular ou computador.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Baixe seu CNIS no Meu INSS</h3>
+          <p>É o “Extrato de Contribuição (CNIS)”, em PDF. Leva menos de 2 minutos. <a href="https://www.youtube.com/@inteligenciaprevidenciaria" target="_blank" rel="noopener">Ver passo a passo</a></p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Envie o PDF aqui</h3>
+          <p>A análise é automática e a prévia sai na hora. Seu arquivo é processado em memória e não fica armazenado.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Veja o resultado e decida</h3>
+          <p>A prévia é grátis. Se quiser o dossiê completo com datas, valores e o plano de correção, pague R$ 19,90 no Pix ou cartão e libere na hora.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que conferir antes -->
+  <section class="alt">
+    <div class="container">
+      <div class="callout">
+        <h2>Por que conferir antes de pedir o benefício?</h2>
+        <p>Um erro no CNIS pode fazer o INSS cortar seu tempo de contribuição ou calcular um benefício menor — e corrigir depois do pedido costuma ser bem mais demorado. Conferir antes é a forma mais barata de evitar indeferimento e perda de dinheiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section id="planos">
+    <div class="container">
+      <h2>Planos</h2>
+      <p class="section-lead">Pagamento via Pix ou cartão, com liberação automática pelo e-mail da compra.</p>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <div>
+            <div class="plan-name">Diagnóstico inicial</div>
+            <div class="plan-price">Grátis</div>
+            <div class="plan-note">Para conferir seus vínculos agora</div>
+            <ul>
+              <li>Tempo de contribuição estimado</li>
+              <li>Vínculos encontrados</li>
+              <li>Alertas de possíveis erros</li>
+            </ul>
+          </div>
+          <a href="https://SEU-APP.streamlit.app/" class="btn btn-secondary">Começar grátis</a>
+        </div>
+
+        <div class="plan featured">
+          <div>
+            <div class="plan-name">Dossiê completo</div>
+            <div class="plan-price">R$ 19,90</div>
+            <div class="plan-note">Pagamento único</div>
+            <ul>
+              <li>Os 6 módulos completos</li>
+              <li>Datas e tempos exatos</li>
+              <li>Valor estimado do benefício</li>
+              <li>Plano de ação para regularizar pendências</li>
+              <li>PDF executivo + Excel</li>
+            </ul>
+          </div>
+          <a href="https://mpago.la/1XEo7nL" class="btn btn-primary">Quero o dossiê completo</a>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="plan-name">Passe ilimitado</div>
+            <div class="plan-price">R$ 39,90</div>
+            <div class="plan-note">7 dias · ou R$ 69,90 por 30 dias</div>
+            <ul>
+              <li>Análises e simulações ilimitadas no período</li>
+              <li>PDF e Excel ilimitados</li>
+              <li>Cenários especial, PCD e projeções futuras</li>
+            </ul>
+          </div>
+          <div class="pass-links">
+            <a href="https://mpago.la/2aGyJn9" class="btn btn-secondary">Ativar passe 7 dias — R$ 39,90</a>
+            <a href="https://mpago.la/2iXqtct" class="btn btn-secondary">Ativar passe 30 dias — R$ 69,90</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quem fez esta ferramenta -->
+  <section class="alt">
+    <div class="container">
+      <div class="about">
+        <h2>Quem fez esta ferramenta</h2>
+        <p style="margin-top: 10px;">
+          Sou <strong>Neivaldo Barbosa de Sá</strong>, profissional de operações de RH. Criei o Inteligência Previdenciária para traduzir o CNIS — um documento cheio de siglas que quase ninguém entende — e ajudar você a chegar ao INSS sabendo exatamente onde está.
         </p>
-      </header>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0;">
-        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 4px solid #0F293A; border-radius: 8px; padding: 14px;">
-          <h2 style="font-size: 15px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            Correção de Indicadores e Pendências no CNIS
-          </h2>
-          <p style="font-size: 13.5px; color: #475569; margin: 0;">
-            Verificação automatizada de alertas críticos do INSS como <strong>PREC-MENOR-MIN</strong> (recolhimento abaixo do mínimo), <strong>PEXT</strong> (pendência de vínculo extemporâneo), <strong>IEAN</strong> (exposição a agentes nocivos) e períodos concomitantes sobrepostos.
-          </p>
-        </article>
-
-        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 4px solid #C59B27; border-radius: 8px; padding: 14px;">
-          <h2 style="font-size: 15px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            Aposentadoria PCD / TEA (LC 142/2013) e Especial
-          </h2>
-          <p style="font-size: 13.5px; color: #475569; margin: 0;">
-            Simulação comparativa entre <strong>Regra Comum</strong>, <strong>Aposentadoria Especial</strong> (conversão de tempo insalubre/periculoso até 13/11/2019 com fatores 1.4 e 1.2) e <strong>Aposentadoria da Pessoa com Deficiência ou TEA</strong> pela Lei Complementar 142/2013.
-          </p>
-        </article>
-
-        <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 4px solid #0F293A; border-radius: 8px; padding: 14px;">
-          <h2 style="font-size: 15px; font-weight: 700; color: #0F293A; margin: 0 0 6px 0;">
-            Cálculo de RMI desde Julho de 1994
-          </h2>
-          <p style="font-size: 13.5px; color: #475569; margin: 0;">
-            Apuração da média salarial atualizada monetariamente desde 07/1994, aplicação do teto previdenciário vigente e geração de <strong>Dossiê Executivo em PDF</strong> e <strong>Planilha Detalhada em Excel (.xlsx)</strong>.
-          </p>
-        </article>
+        <div class="about-links">
+          <a href="https://www.youtube.com/@inteligenciaprevidenciaria" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://wa.me/5521968807955" target="_blank" rel="noopener">WhatsApp de suporte</a>
+          <!-- Adicione seu link do LinkedIn se desejar -->
+        </div>
+        <p class="disclaimer">
+          Ferramenta privada e independente, sem vínculo com o INSS ou com o Governo Federal. As simulações são estimativas com base no CNIS enviado e não substituem a análise oficial do INSS nem a orientação de um advogado previdenciário.
+        </p>
       </div>
+    </div>
+  </section>
 
-      <div style="margin-top: 16px;">
-        <h2 style="font-size: 16px; font-weight: 800; color: #0F293A; margin: 0 0 10px 0;">
-          Perguntas Frequentes sobre Auditoria e Correção do CNIS
-        </h2>
-
-        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;">
-          <summary style="font-weight: 700; font-size: 14px; cursor: pointer; color: #0F293A;">
-            Como saber se existe erro ou pendência no meu extrato CNIS?
-          </summary>
-          <p style="font-size: 13.5px; color: #475569; margin: 8px 0 0 0;">
-            Ao baixar o PDF completo de Vínculos, Contribuições e Remunerações no Meu INSS e enviá-lo na ferramenta acima, o sistema lê cada vínculo empregatício e contribuição individual, apontando datas em aberto, salários zerados e indicadores restritivos do INSS.
-          </p>
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2>Perguntas frequentes</h2>
+      <div class="faq">
+        <details open>
+          <summary>Meus dados ficam guardados?</summary>
+          <p>Não. O PDF do CNIS é processado em memória para gerar a análise e não fica gravado em disco. Guardamos apenas os dados básicos do pagamento e e-mail para liberar seu acesso.</p>
         </details>
-
-        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;">
-          <summary style="font-weight: 700; font-size: 14px; cursor: pointer; color: #0F293A;">
-            O que significa o indicador PREC-MENOR-MIN no CNIS?
-          </summary>
-          <p style="font-size: 13.5px; color: #475569; margin: 8px 0 0 0;">
-            Indica que naquela competência o recolhimento ficou abaixo do salário mínimo vigente. Sem complementação, agrupamento ou utilização de excedente (EC 103/2019), o INSS pode desconsiderar o mês na contagem de carência e tempo de contribuição.
-          </p>
+        <details>
+          <summary>Preciso criar conta para pagar?</summary>
+          <p>Não. Você paga primeiro no Pix ou cartão e o acesso é liberado pelo mesmo e-mail usado na compra, sem precisar preencher cadastro antes.</p>
         </details>
-
-        <details style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 14px;">
-          <summary style="font-weight: 700; font-size: 14px; cursor: pointer; color: #0F293A;">
-            Meus dados pessoais e o PDF do CNIS ficam armazenados no site?
-          </summary>
-          <p style="font-size: 13.5px; color: #475569; margin: 8px 0 0 0;">
-            Não. Em conformidade com a LGPD, o processamento do arquivo PDF ocorre exclusivamente em memória durante a sessão de análise, sem gravação permanente do extrato em disco.
-          </p>
+        <details>
+          <summary>O valor da aposentadoria é garantido?</summary>
+          <p>Não. É uma estimativa calculada a partir do seu CNIS e das regras vigentes. O valor oficial é definido pelo INSS na análise do pedido.</p>
+        </details>
+        <details>
+          <summary>E se eu não gostar do dossiê?</summary>
+          <p>Você tem 7 dias para pedir reembolso total, sem precisar justificar. É só chamar no <a href="https://wa.me/5521968807955" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        </details>
+        <details>
+          <summary>Não sei baixar o CNIS. E agora?</summary>
+          <p>Assista ao <a href="https://www.youtube.com/@inteligenciaprevidenciaria" target="_blank" rel="noopener">vídeo passo a passo no YouTube</a> ou chame no WhatsApp que orientamos você.</p>
         </details>
       </div>
+    </div>
+  </section>
 
-      <footer style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #E2E8F0; font-size: 12.5px; color: #64748B;">
-        Plataforma privada e independente de auditoria previdenciária — <strong>inteligenciaprevidenciaria.com.br</strong>. Não possui vínculo com o INSS ou órgãos governamentais.
-      </footer>
-    </section>
-  </div>
+  <!-- Rodapé sem CNPJ / MEI -->
+  <footer>
+    <div class="container">
+      <p><strong>Inteligência Previdenciária</strong> · Projeto independente de Neivaldo Barbosa de Sá</p>
+      <p>
+        <a href="mailto:inteligenciaprevidenciariaaudi@gmail.com">inteligenciaprevidenciariaaudi@gmail.com</a> ·
+        <a href="https://wa.me/5521968807955" target="_blank" rel="noopener">WhatsApp: +55 21 96880-7955</a>
+      </p>
+      <p style="margin-top: 12px;">
+        <a href="/termos">Termos de Uso</a>
+        <a href="/privacidade">Política de Privacidade</a>
+      </p>
+    </div>
+  </footer>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Como saber se existe erro ou pendência no meu extrato CNIS?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ao baixar o PDF completo de Vínculos, Contribuições e Remunerações no Meu INSS e enviá-lo na plataforma Inteligência Previdenciária & Auditoria, o sistema analisa cada vínculo e contribuição, apontando datas em aberto, salários zerados e indicadores restritivos do INSS."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "O que significa o indicador PREC-MENOR-MIN no CNIS?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Indica que naquela competência o recolhimento ficou abaixo do salário mínimo vigente. Sem complementação, agrupamento ou utilização de excedente (EC 103/2019), o INSS pode desconsiderar o mês na contagem de carência e tempo de contribuição."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Meus dados pessoais e o PDF do CNIS ficam armazenados no site?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Não. Em conformidade com a LGPD, o processamento do arquivo PDF ocorre exclusivamente em memória durante a sessão de análise, sem gravação permanente do extrato em disco."
-        }
-      }
-    ]
-  }
-  </script>
+  <!-- Botão flutuante discreto no celular -->
+  <a href="https://wa.me/5521968807955" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Suporte no WhatsApp">
+    WhatsApp
+  </a>
+
 </body>
 </html>
