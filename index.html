@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inteligência Previdenciária & Auditoria — Análise de CNIS</title>
-  <meta name="description" content="Descubra quando você se aposenta, quanto vai receber e se há erros no seu CNIS (INSS). Prévia grátis e dossiê completo em PDF e Excel." />
+  <title>Inteligência Previdenciária & Auditoria — Análise e Erros no CNIS</title>
+  <meta name="description" content="Ferramenta privada para auditoria do CNIS (INSS). Envie seu extrato para prévia grátis de erros, siglas (PEXT, PREM-EXT, PADR) e estimativa de aposentadoria. Dossiê completo por R$ 19,90." />
   <link rel="icon" type="image/png" href="/Logo_10kb.png" />
 
   <!-- Google Tag Manager (GTM-5296H925) -->
@@ -16,7 +16,7 @@
     })(window,document,'script','dataLayer','GTM-5296H925');
   </script>
 
-  <!-- Conversão Google Ads -->
+  <!-- Conversão Google Ads (retorno Mercado Pago) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -29,25 +29,319 @@
           'value': valor,
           'currency': 'BRL'
         });
+        window.location.replace(
+          'https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/?' + params.toString()
+        );
       }
     })();
   </script>
 
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #FFFFFF;
+    :root {
+      --navy: #0F293A;
+      --navy-dark: #0A1C28;
+      --gold: #C59B27;
+      --gold-light: #F3D06B;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #0F293A;
+      --muted: #475569;
     }
-    iframe {
-      position: fixed;
-      inset: 0;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { text-decoration: none; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--gold);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--gold);
+    }
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    /* Container */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 28px 26px;
+      border-left: 6px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(15, 41, 58, 0.14);
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(197, 155, 39, 0.16);
+      border: 1px solid rgba(243, 208, 107, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.22;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .hero p {
+      color: #E2E8F0;
+      font-size: 0.98rem;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+    .price-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+    .price-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .price-pill strong { color: var(--gold-light); }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 13px 22px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--gold-light);
+    }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--gold);
+    }
+    .trust-line {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #CBD5E1;
+    }
+
+    /* 3 Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h2 {
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Planos */
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 22px 0 12px;
+      color: var(--navy);
+    }
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .plan-card.highlight {
+      border: 2px solid var(--gold);
+      background: #FFFDF5;
+    }
+    .plan-card.dark {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 2px solid var(--gold);
+    }
+    .plan-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+    .plan-card.dark .plan-price { color: var(--gold-light); }
+    .plan-list {
+      list-style: none;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    .plan-list li { margin-bottom: 6px; }
+    .plan-btn {
+      display: block;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .plan-card.dark .plan-btn,
+    .plan-card.highlight .plan-btn {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    /* Vídeos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .video-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .video-box h3 {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .video-box iframe {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 16 / 9;
       border: 0;
+      border-radius: 8px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      z-index: 50;
     }
   </style>
 </head>
@@ -56,23 +350,160 @@
     <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5296H925" height="0" width="0" style="display:none;visibility:hidden"></iframe>
   </noscript>
 
-  <iframe
-    id="streamlit-app"
-    src="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/?embed=true"
-    title="Inteligência Previdenciária & Auditoria"
-    allow="clipboard-read; clipboard-write; fullscreen"
-  ></iframe>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/Logo_10kb.png" alt="Inteligência Previdenciária" />
+        <div>
+          Inteligência Previdenciária
+          <small>Ferramenta Privada de Auditoria de CNIS</small>
+        </div>
+      </div>
+      <a class="nav-cta"
+         href="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/"
+         onclick="dataLayer.push({'event':'clique_enviar_cnis','origem':'topbar'});">
+        Fazer Prévia Grátis →
+      </a>
+    </div>
+  </header>
 
-  <script>
-    // Repassa parâmetros da URL (ex.: pagamento=aprovado, recovery token, abrir_ia) para o Streamlit
-    (function() {
-      const params = new URLSearchParams(window.location.search);
-      if ([...params.keys()].length > 0) {
-        const base = "https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/";
-        params.set("embed", "true");
-        document.getElementById("streamlit-app").src = base + "?" + params.toString();
-      }
-    })();
-  </script>
+  <main class="wrap">
+    <!-- Hero (Grupo 1, 2 e 3) -->
+    <section class="hero">
+      <div class="badge">Auditoria Previdenciária Automatizada · Ferramenta Privada</div>
+      <h1>Erro no CNIS, sigla estranha ou dúvida sobre quando se aposenta?</h1>
+      <p>
+        Envie o PDF do seu extrato Meu INSS (CNIS) e veja em segundos uma <strong>prévia grátis</strong> com possíveis erros, indicadores (<strong>PEXT, PREM-EXT, PADR</strong>) e estimativa do seu tempo de contribuição e valor do benefício — antes de protocolar seu pedido.
+      </p>
+
+      <div class="price-strip">
+        <span class="price-pill">✅ Prévia inicial: <strong>Grátis</strong></span>
+        <span class="price-pill">📄 Dossiê completo PDF + Excel: <strong>R$ 19,90</strong></span>
+        <span class="price-pill">🔒 100% em memória (LGPD)</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-primary"
+           href="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/"
+           onclick="dataLayer.push({'event':'clique_enviar_cnis','origem':'hero'});">
+          📤 Enviar meu CNIS (Prévia Grátis)
+        </a>
+        <a class="btn-secondary"
+           href="https://inteligenciaprevidenciaria.com.br/EXEMPLO_Relatorio_Executivo_Previdenciario.pdf"
+           target="_blank" rel="noopener noreferrer"
+           onclick="dataLayer.push({'event':'clique_ver_exemplo_pdf','origem':'hero'});">
+          👁️ Ver exemplo do PDF Executivo
+        </a>
+      </div>
+      <div class="trust-line">
+        Não prometemos valor garantido nem aprovação do benefício. Resultados são estimativas técnicas baseadas no extrato enviado. Serviço independente, sem vínculo com o INSS ou governo federal.
+      </div>
+    </section>
+
+    <!-- 3 Pilares -->
+    <section class="grid-3">
+      <div class="card">
+        <h2>1. Erro ou vínculo faltando no CNIS</h2>
+        <p>Identificamos vínculos em aberto, períodos sem baixa, lacunas e salários ausentes que podem reduzir o tempo reconhecido.</p>
+      </div>
+      <div class="card">
+        <h2>2. Indicadores e siglas (PEXT, PADR)</h2>
+        <p>Traduzimos as siglas de pendência do extrato (como PEXT, PREM-EXT, PADR e outras) em um plano claro de conferência e acerto.</p>
+      </div>
+      <div class="card">
+        <h2>3. Estimativa de tempo e valor</h2>
+        <p>Prévia gratuita na hora. No dossiê completo (R$ 19,90), você baixa o PDF executivo e a planilha Excel com os cálculos estimados.</p>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <h2 class="section-title">Escolha como começar (liberação automática via Pix ou Cartão)</h2>
+    <section class="grid-3">
+      <div class="plan-card">
+        <div>
+          <h3>Diagnóstico Inicial</h3>
+          <div class="plan-price">Grátis</div>
+          <ul class="plan-list">
+            <li>✅ Contagem de vínculos e alertas detectados</li>
+            <li>✅ Estimativa básica de tempo de contribuição</li>
+            <li>✅ Sem necessidade de cartão</li>
+          </ul>
+        </div>
+        <a class="plan-btn"
+           href="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/"
+           onclick="dataLayer.push({'event':'clique_enviar_cnis','origem':'plano_gratis'});">
+          Fazer Prévia Grátis
+        </a>
+      </div>
+
+      <div class="plan-card highlight">
+        <div>
+          <h3>Dossiê Completo Avulso</h3>
+          <div class="plan-price">R$ 19,90</div>
+          <ul class="plan-list">
+            <li>✅ Plano de ação para corrigir erros no Meu INSS</li>
+            <li>✅ Simulações estimadas (Comum, Especial e PCD)</li>
+            <li>✅ Download do PDF Executivo + Planilha Excel</li>
+          </ul>
+        </div>
+        <a class="plan-btn"
+           href="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/"
+           onclick="dataLayer.push({'event':'clique_enviar_cnis','origem':'plano_1990'});">
+          Analisar e Liberar Dossiê
+        </a>
+      </div>
+
+      <div class="plan-card dark">
+        <div>
+          <h3>Passe Ilimitado (7 dias)</h3>
+          <div class="plan-price">R$ 39,90</div>
+          <ul class="plan-list">
+            <li>✅ Simulações e PDFs/Excel ilimitados</li>
+            <li>✅ Ideal para testar cenários ou familiares/clientes</li>
+            <li>✅ Também disponível opção de 30 dias (R$ 69,90)</li>
+          </ul>
+        </div>
+        <a class="plan-btn"
+           href="https://auditoria-previdenciaria-4ibrpwssuthl96ga3kh974.streamlit.app/"
+           onclick="dataLayer.push({'event':'clique_enviar_cnis','origem':'plano_3990'});">
+          Acessar Ferramenta
+        </a>
+      </div>
+    </section>
+
+    <!-- Vídeos Passo a Passo -->
+    <h2 class="section-title">Como funciona na prática (vídeos rápidos)</h2>
+    <section class="video-grid">
+      <div class="video-box">
+        <h3>💻 Passo a passo no Computador</h3>
+        <iframe src="https://www.youtube.com/embed/hoW5JgYiT3k" title="Passo a passo no Computador" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-box">
+        <h3>📱 Passo a passo no Celular</h3>
+        <iframe src="https://www.youtube.com/embed/J_jjl1Tk3dc" title="Passo a passo no Celular" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p><strong>Inteligência Previdenciária & Auditoria</strong> — Idealizado e desenvolvido por Neivaldo Barbosa de Sá</p>
+      <div class="social-row">
+        <a class="social-link" href="https://www.youtube.com/@inteligenciaprevidenciaria" target="_blank" rel="noopener noreferrer">
+          ▶️ YouTube @inteligenciaprevidenciaria
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/neivaldo-barbosa-de-s%C3%A1-4867ba33/" target="_blank" rel="noopener noreferrer">
+          in LinkedIn · Neivaldo Barbosa de Sá
+        </a>
+      </div>
+      <p>Ferramenta privada e independente de auditoria previdenciária. Não possui vínculo com o INSS, Dataprev ou órgãos governamentais. Os cálculos são estimativas técnicas baseadas exclusivamente no extrato CNIS fornecido.</p>
+    </footer>
+  </main>
+
+  <a class="wa-float"
+     href="https://wa.me/5521968807955?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20auditoria%20do%20meu%20CNIS."
+     target="_blank" rel="noopener noreferrer"
+     onclick="dataLayer.push({'event':'clique_whatsapp','origem':'botao_flutuante'});">
+    💬 WhatsApp Suporte
+  </a>
 </body>
 </html>
