@@ -210,6 +210,66 @@
       color: #CBD5E1;
     }
 
+    /* Botão e modal de instalação do App (PWA) */
+    .btn-app-install {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .pwa-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 28, 40, 0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .pwa-modal {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    .pwa-modal h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    .pwa-modal p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .pwa-modal ol {
+      text-align: left;
+      font-size: 0.9rem;
+      margin: 0 0 16px 20px;
+      line-height: 1.6;
+    }
+    .pwa-close {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+
     /* Card lateral do Hero no Desktop */
     .hero-side {
       background: rgba(255, 255, 255, 0.07);
@@ -473,6 +533,9 @@
         <div class="trust-line">
           Não prometemos valor garantido nem aprovação do benefício. Resultados são estimativas técnicas baseadas no extrato enviado. Serviço independente, sem vínculo com o INSS ou governo federal.
         </div>
+        <button id="btnInstallApp" class="btn-app-install" type="button">
+          📱 Clique aqui para visualizar a ferramenta como um app no seu celular
+        </button>
       </div>
 
       <aside class="hero-side">
@@ -631,6 +694,67 @@
       💬 WhatsApp Suporte
     </a>
   </div>
+
+  <!-- Modal de instrução para iPhone/iPad (Safari) -->
+  <div id="pwaModal" class="pwa-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="pwa-modal">
+      <h3>📱 Instalar como App no celular</h3>
+      <p>No iPhone ou iPad, siga estes 3 passos rápidos:</p>
+      <ol>
+        <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima) no Safari.</li>
+        <li>Role e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Toque em <strong>Adicionar</strong> no canto superior direito.</li>
+      </ol>
+      <button id="btnClosePwaModal" class="pwa-close" type="button">Entendi</button>
+    </div>
+  </div>
+
+  <!-- Lógica do botão de instalar App (PWA) - apenas mobile/tablet -->
+  <script>
+    (function() {
+      const btn = document.getElementById('btnInstallApp');
+      const modal = document.getElementById('pwaModal');
+      const closeBtn = document.getElementById('btnClosePwaModal');
+      let deferredPrompt = null;
+
+      // Se já estiver aberto como app instalado, não mostra o botão
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone || !btn) return;
+
+      const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          btn.style.display = 'inline-block';
+        });
+
+        btn.style.display = 'inline-block';
+      }
+
+      btn.addEventListener('click', async () => {
+        if (window.dataLayer) {
+          window.dataLayer.push({'event': 'clique_instalar_app'});
+        }
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btn.style.display = 'none';
+        } else {
+          modal.style.display = 'flex';
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+    })();
+  </script>
 
   <!-- Registro do Service Worker (PWA) -->
   <script>
